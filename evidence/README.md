@@ -37,6 +37,7 @@ site was load-tested and no real credential appears anywhere in this folder.
 | `day28/` | 28 | The two GitHub Actions runs (green on `main`, red on PR #1) with every step result, artifact list and screenshots; plus the local reproduction of both |
 | `day29/` | 29 | Cypress spec syntax check and the selector-contract analysis explaining why the specs were not executed |
 | `DEFECTS.md` | — | Full defect reports for DEF-OSS-0150 and DEF-OSS-0151, and the DEF-OSS-0142 re-measurement |
+| `SCREENSHOTS.md` | — | Index of every image in this submission: what it shows and how it was captured |
 
 ---
 
@@ -55,6 +56,28 @@ site was load-tested and no real credential appears anywhere in this folder.
 | 24 | Re-measurement | DEF-OSS-0142 confirmed; control heights are 36, 36 and 43 px (all < 44) |
 | 27 | `mvn clean test` ×2 | 13/13 both runs, 1.8% apart; no orphans; no screenshot on either green run |
 | 28 | 2 GitHub Actions runs + local reproduction | main: success, 50 s, `surefire-reports-1` only. PR #1: failure at step 7, 28 s, `screenshots-2` **and** `surefire-reports-2` |
+
+---
+
+## About the one password string you will find here
+
+`SuperSecretPassword!` appears in `day17/surefire-emailable-report.html`,
+`day17/surefire-index.html`, the two Day 27 Surefire XML files, in
+`screenshots/testng-emailable-report-green-run.png`, in `LoginTest.java` and
+`LoginDataDrivenTest.java`, and in the Day 17 document. **It is not a
+credential of anyone's.** It is the demo password that
+`the-internet.herokuapp.com` prints on its own login page, published by the
+practice site for exactly this purpose. TestNG's emailable report prints
+DataProvider arguments, which is why it reaches the report and the screenshot.
+
+It is deliberately left unredacted rather than blacked out, because blacking it
+out in one artifact while the source code and the Day 17 document necessarily
+show it would be theatre, not security. **No real credential exists anywhere in
+this submission.** `oss-automation/config/config.properties` holds none; the CI
+pipeline reads `TEST_PASSWORD` from a GitHub repository secret and only ever
+checks that it is non-empty; and the secret-masking behaviour itself is
+demonstrated separately, on the browser screenshots for Days 16, 18 and 27,
+where the password field is verifiably blurred.
 
 ---
 
