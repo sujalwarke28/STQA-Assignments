@@ -35,6 +35,21 @@ is **not** evidenced and why.
 Last verified run: **16 December 2026 — 13 of 13 passing** on macOS 27.2 (arm64),
 JDK 17.0.12, Maven 3.10.2, Chrome 158.0.8127.108 with ChromeDriver 158.0.8127.107.
 
+## Continuous integration
+
+The workflow has run twice on GitHub-hosted runners, once deliberately green and
+once deliberately red, to show the difference between `if: always()` and
+`if: failure()` artifact uploads:
+
+| Run | Branch | Result | Artifacts published |
+|---|---|---|---|
+| #1 | `main` | success, 50 s | `surefire-reports-1` |
+| #2 | `ci-demo-red` (PR #1) | failure at the UI test step, 28 s | `screenshots-2` **and** `surefire-reports-2` |
+
+Both runs, every step result and the artifact lists are in
+[`evidence/day28/`](evidence/day28/). PR #1 is a demonstration and must not be
+merged — its commit message says so.
+
 ## Defects found by running this project
 
 Two defects were found the first time the project was genuinely executed, and
