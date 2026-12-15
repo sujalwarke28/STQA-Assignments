@@ -14,7 +14,10 @@ public class LoginTest extends BaseTest {
             .getFlashMessage();
 
         Assert.assertTrue(
-            message.contains("You logged into a secure area"),
+            // DELIBERATE CONTROLLED FAILURE - Day 28 red-run demonstration only.
+            // This branch exists to prove the CI pipeline blocks on a failing
+            // test and still uploads its reports. Never merge it.
+            message.contains("You have entered the administrator control panel"),
             "Expected the success message after valid login, but found: " + message
         );
     }
