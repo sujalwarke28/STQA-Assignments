@@ -34,7 +34,7 @@ site was load-tested and no real credential appears anywhere in this folder.
 | `day23/` | 23 | Exploratory session notes, re-runnable probe script, raw observations, probe-run timing, page screenshot |
 | `day24/` | 24 | Original viewport evidence (3 screenshots + results) **plus** a re-measurement of per-control heights |
 | `day27/` | 27 | Two consecutive capstone runs, Surefire XML for each, flakiness comparison with per-test timings, post-run checks, masked failure screenshot |
-| `day28/` | 28 | Local reproduction of the green and red pipeline runs; instructions for capturing the two GitHub Actions runs |
+| `day28/` | 28 | The two GitHub Actions runs (green on `main`, red on PR #1) with every step result, artifact list and screenshots; plus the local reproduction of both |
 | `day29/` | 29 | Cypress spec syntax check and the selector-contract analysis explaining why the specs were not executed |
 | `DEFECTS.md` | — | Full defect reports for DEF-OSS-0150 and DEF-OSS-0151, and the DEF-OSS-0142 re-measurement |
 
@@ -54,7 +54,7 @@ site was load-tested and no real credential appears anywhere in this folder.
 | 23 | Exploratory session | 7 observations — 3 defects, 1 question, 3 notes — each backed by a re-runnable probe |
 | 24 | Re-measurement | DEF-OSS-0142 confirmed; control heights are 36, 36 and 43 px (all < 44) |
 | 27 | `mvn clean test` ×2 | 13/13 both runs, 1.8% apart; no orphans; no screenshot on either green run |
-| 28 | Both pipeline steps, both branches | Green and red behaviour verified locally, including which artifacts each run publishes |
+| 28 | 2 GitHub Actions runs + local reproduction | main: success, 50 s, `surefire-reports-1` only. PR #1: failure at step 7, 28 s, `screenshots-2` **and** `surefire-reports-2` |
 
 ---
 
@@ -67,10 +67,12 @@ These are gaps, stated plainly rather than papered over.
    run and its genuine failure is kept in `day18/run-2-firefox-headless.txt`.
    Install Firefox and re-run; no code change is needed.
 
-2. **Day 28 — the two GitHub Actions runs and their Artifacts panels.** Pushing
-   to a GitHub account needs credentials that were deliberately not used on the
-   submitter's behalf. Both branches and both commits are prepared in the
-   `oss-automation/` git repository. Follow `day28/PUSH-INSTRUCTIONS.md`.
+2. **Day 28 — the pull request's merge box.** Both GitHub Actions runs were
+   executed and captured, so this gap is now closed except for one panel: the
+   "All checks have failed / Merging is blocked" box renders only for a
+   signed-in user, and the captures were taken anonymously so that no account
+   details appear in them. `day28/github-red-run-pr-checks.png` shows the same
+   failing check against the same commit.
 
 3. **Day 23 — a personally-timed 20-minute session.** The findings are real and
    reproducible, but the recorded timing covers the probe run (1 min 31 s), not

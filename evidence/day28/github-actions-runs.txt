@@ -1,0 +1,53 @@
+### GitHub Actions run evidence for sujalwarke28/STQA-Assignments
+### Captured: 2026-12-16 00:56:57 (local) from the public GitHub REST API
+
+==============================================================================
+Run #2  [ci-demo-red  24cf4b9c]  event=pull_request
+  status=completed  conclusion=failure
+  created=2026-12-15T19:25:49Z
+  url=https://github.com/sujalwarke28/STQA-Assignments/actions/runs/49627082883
+
+  Steps:
+    job: Build and test  ->  failure
+       1. [PASS] Set up job
+       2. [PASS] Check out the repository
+       3. [PASS] Set up JDK 17
+       4. [PASS] Compile
+       5. [PASS] Verify required secrets are present
+       6. [PASS] Run unit and API tests
+       7. [FAIL] Run UI tests (headless)
+       8. [PASS] Publish test report
+       9. [PASS] Publish failure screenshots
+      10. [PASS] Summarise results
+      19. [PASS] Post Set up JDK 17
+      20. [PASS] Post Check out the repository
+      21. [PASS] Complete job
+
+  Artifacts published by this run:
+      - screenshots-2  (30,709 bytes)
+      - surefire-reports-2  (60,979 bytes)
+
+==============================================================================
+Run #1  [main  91ca3de0]  event=push
+  status=completed  conclusion=success
+  created=2026-12-15T19:20:26Z
+  url=https://github.com/sujalwarke28/STQA-Assignments/actions/runs/49625975939
+
+  Steps:
+    job: Build and test  ->  success
+       1. [PASS] Set up job
+       2. [PASS] Check out the repository
+       3. [PASS] Set up JDK 17
+       4. [PASS] Compile
+       5. [PASS] Verify required secrets are present
+       6. [PASS] Run unit and API tests
+       7. [PASS] Run UI tests (headless)
+       8. [PASS] Publish test report
+       9. [skip] Publish failure screenshots
+      10. [PASS] Summarise results
+      19. [PASS] Post Set up JDK 17
+      20. [PASS] Post Check out the repository
+      21. [PASS] Complete job
+
+  Artifacts published by this run:
+      - surefire-reports-1  (55,555 bytes)

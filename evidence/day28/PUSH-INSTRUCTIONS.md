@@ -1,58 +1,65 @@
-# Day 28 — how to produce the green run and the red run
+# Day 28 — the procedure that produced the green run and the red run
 
-Everything is prepared locally. The two commits exist; only the push and the
-two Actions runs remain, and those need your GitHub account.
+This was written as a plan and is kept as a record. **Every step below was
+carried out on 15–16 December 2026.** Both runs exist; the evidence captured
+from them is listed at the end.
 
-**Repository root is `oss-automation/`**, not the submission folder. GitHub
-Actions only reads `.github/workflows/` at the repository root, and the workflow
-lives at `oss-automation/.github/workflows/test.yml`.
+Repository: **https://github.com/sujalwarke28/STQA-Assignments** (public).
 
-## What is already done
+**The repository root is the submission folder**, not `oss-automation/`. GitHub
+Actions reads `.github/workflows/` only at the repository root, so the workflow
+lives at `.github/workflows/test.yml` and every `run` step is executed inside
+the Maven project via:
+
+```yaml
+defaults:
+  run:
+    working-directory: oss-automation
+```
+
+Action steps (`checkout`, `setup-java`, `upload-artifact`) are *not* affected by
+that default, so their paths are written relative to the workspace root
+(`oss-automation/target/surefire-reports/`, `oss-automation/target/screenshots/`).
+
+## Commits
 
 ```
-$ git -C oss-automation log --oneline --all --graph
-* 54fd249 (ci-demo-red) DO NOT MERGE: deliberately break one smoke assertion ...
-* f3fd721 (main) README: record the verified toolchain, FirstBrowserTest ...
-* a4b5bf4 OSS automation framework: Selenium + TestNG POM, REST Assured, CI workflow
+$ git log --oneline --all --graph --decorate
+* 91ca3de (origin/main, main) evidence: JMeter dashboard and TestNG report screenshots, CI run capture tool
+| * 24cf4b9 (origin/ci-demo-red, ci-demo-red) DO NOT MERGE: deliberately break one smoke assertion for the Day 28 red run
+|/
+* 4d77e0f STQA complete submission: 30 homework documents, automation project, execution evidence
 ```
 
-`ci-demo-red` is rebased onto `main`, so the pull request diff is exactly one
+`ci-demo-red` branches from `4d77e0f`, so the pull request diff is exactly one
 file and one logical change:
 
 ```
-$ git -C oss-automation diff main ci-demo-red --stat
- src/test/java/com/sujalwarke/stqa/tests/LoginTest.java | 5 ++++-
+$ git diff main...ci-demo-red --stat
+ oss-automation/src/test/java/com/sujalwarke/stqa/tests/LoginTest.java | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 ```
 
-* `main` — the green baseline. Verified locally: API 6/6 pass, smoke 3/3 pass,
-  no screenshot produced. See `local-green-run-reproduction.txt`.
+* `main` — the green baseline. Verified locally before the push: API 6/6 pass,
+  smoke 3/3 pass, no screenshot produced. See `local-green-run-reproduction.txt`.
 * `ci-demo-red` — one assertion in `LoginTest` changed to a string the
-  application never returns. Verified locally: API 6/6 pass, smoke 1 of 3 fails,
-  one screenshot produced. See `local-red-run-reproduction.txt`.
+  application never returns. Verified locally: API 6/6 pass, 1 of 3 smoke tests
+  fails, one screenshot produced. See `local-red-run-reproduction.txt`.
 
-The commit author is set to `Sujal Pradeep Warke
-<sujalwarke@users.noreply.github.com>`. That noreply address is a placeholder so
-that your real email is not published in a public repository. To use your own
-GitHub noreply address instead, take it from GitHub → Settings → Emails and run:
+The commit author is `Sujal Pradeep Warke <sujalwarke28@users.noreply.github.com>`.
+The GitHub noreply address is used deliberately so that no real email address is
+published in a public repository.
 
-```bash
-cd oss-automation
-git config user.email "YOUR-ID+username@users.noreply.github.com"
-git commit --amend --reset-author --no-edit          # on each branch
-```
-
-## Step 1 — create the repository and push
+## Step 1 — push `main`  ✅ done
 
 ```bash
-cd "oss-automation"
-
-# Create an EMPTY repo on github.com first (no README, no .gitignore), then:
-git remote add origin git@github.com:<your-username>/oss-automation.git
+git remote add origin https://github.com/sujalwarke28/STQA-Assignments.git
 git push -u origin main
 ```
 
-## Step 2 — add the secret the workflow requires  ← do this before anything else
+Pushing `main` matched the workflow's `push` branch list and started **run #1**.
+
+## Step 2 — add the secret the workflow requires  ✅ done, before the push
 
 The workflow has a fail-fast step:
 
@@ -68,66 +75,92 @@ The workflow has a fail-fast step:
 **Without this secret even `main` goes red**, and it goes red at the wrong step —
 which would not demonstrate anything about test failure.
 
-GitHub → your repo → Settings → Secrets and variables → Actions → New repository
+GitHub → repo → Settings → Secrets and variables → Actions → New repository
 secret:
 
 | Name | Value |
 |---|---|
-| `TEST_PASSWORD` | any non-empty placeholder, e.g. `not-a-real-secret` |
+| `TEST_PASSWORD` | a non-empty placeholder |
 
-A placeholder is correct here. The UI tests use the practice site's own published
-demo credentials, so this secret is only ever checked for *presence* — it
-demonstrates the secret-handling pattern without putting a real credential in
-GitHub. Optionally also add repository **variables** `BASE_URL` and
-`API_BASE_URL`; if you leave them unset the run still works, because
-`ConfigReader` treats a blank `-D` override as absent and falls back to
-`config/config.properties`.
+A placeholder is correct here. The UI tests use the practice site's own
+*published* demo credentials, so this secret is only ever checked for
+*presence* — it demonstrates the secret-handling pattern without putting a real
+credential in GitHub. No real credential is stored in this repository, in any
+committed file, or in any screenshot in this folder.
 
-## Step 3 — capture the GREEN run
+## Step 3 — the GREEN run  ✅ run #1
 
-Actions → "STQA Automation Suite" → the run for `main`. Capture:
+`main` @ `91ca3de0`, event `push`, conclusion **success**, 50 s.
 
-1. The run summary page — green tick, all steps passed.
-2. **The Artifacts panel.** It must show `surefire-reports-<n>` and
-   **no** `screenshots-<n>`.
+| Step | Result |
+|---|---|
+| 4. Compile | pass |
+| 5. Verify required secrets are present | pass |
+| 6. Run unit and API tests | pass |
+| 7. Run UI tests (headless) | pass |
+| 8. Publish test report (`if: always()`) | pass |
+| 9. Publish failure screenshots (`if: failure()`) | **skipped** |
 
-Save as `evidence/day28/github-green-run-summary.png` and
-`evidence/day28/github-green-run-artifacts.png`.
+Artifacts published: `surefire-reports-1` (55,555 bytes) — and **no**
+`screenshots-*`.
 
-## Step 4 — capture the RED run
+## Step 4 — the RED run  ✅ run #2
 
 ```bash
 git push -u origin ci-demo-red
 ```
 
 `ci-demo-red` is not in the workflow's `push` branch list (`main`, `develop`), so
-pushing the branch alone will not start a run. Open a **pull request from
-`ci-demo-red` into `main`** — the workflow's `pull_request` trigger starts it.
-This is also the better demonstration, because the PR page shows the failing
-check blocking the merge.
+pushing the branch alone started no run — confirmed, no run appeared. Opening a
+**pull request from `ci-demo-red` into `main`** fired the `pull_request` trigger.
 
-Capture:
+`ci-demo-red` @ `24cf4b9c`, event `pull_request` (#1), conclusion **failure**, 28 s.
 
-1. The PR page showing the failed check and the blocked merge button.
-2. The run summary showing which step failed and the assertion message.
-3. **The Artifacts panel.** It must show **both** `surefire-reports-<n>` **and**
-   `screenshots-<n>`.
+| Step | Result |
+|---|---|
+| 6. Run unit and API tests | pass |
+| 7. Run UI tests (headless) | **FAIL** |
+| 8. Publish test report (`if: always()`) | pass |
+| 9. Publish failure screenshots (`if: failure()`) | **pass** |
 
-Save as `github-red-run-pr.png`, `github-red-run-summary.png`,
-`github-red-run-artifacts.png`.
+Artifacts published: `screenshots-2` (30,709 bytes) **and**
+`surefire-reports-2` (60,979 bytes).
 
-**The artifacts panel is the whole point.** `surefire-reports` appears on both
-runs because its step is `if: always()`; `screenshots` appears only on the red
-run because its step is `if: failure()`. A pipeline that uploaded reports only on
+**The artifact list is the whole point.** `surefire-reports` appears on both runs
+because its step is `if: always()`; `screenshots` appears only on the red run
+because its step is `if: failure()`. A pipeline that uploaded reports only on
 success would lose the report precisely when it is needed.
 
 ## Step 5 — close the loop
 
-Close the pull request **without merging** and delete the branch. The commit
-message on `ci-demo-red` says `DO NOT MERGE` for this reason.
+Close pull request **#1 without merging** and delete the `ci-demo-red` branch.
+The commit message on that branch says `DO NOT MERGE` for exactly this reason.
+Leaving it open is harmless, but it should not be merged: it would make `main`
+permanently red.
 
-## Step 6 — redaction before the screenshots go in the submission
+## Step 6 — redaction
 
-Blur or crop: any organisation or account name you do not want published, any
-internal hostname in the logs, and the runner's IP if shown. The repository name
-and your own username are fine to leave.
+The captures were taken **signed out**, from a browser with no session, so no
+account menu, email address or private repository name appears in any of them.
+The repository name and the GitHub username are public information and are left
+visible.
+
+## What was captured
+
+| File | What it shows |
+|---|---|
+| `github-actions-runs.txt` / `.json` | Status, every step result and the artifact list of both runs, read back from the public GitHub REST API |
+| `capture_ci_runs.py` | The script that produced those two files — unauthenticated, no token |
+| `github-green-run-summary.png` | Run #1, full page |
+| `github-red-run-summary.png` | Run #2, full page |
+| `github-red-run-pull-request.png` | PR #1 conversation view |
+| `github-red-run-pr-checks.png` | PR #1 Checks tab — failing check against `24cf4b9` |
+| `github-actions-both-runs.png` | Actions tab with both runs side by side |
+| `github-actions-both-runs-crop.png` | The same, cropped for the figure in the Day 28 document |
+
+### One thing that is *not* here
+
+The pull request's merge box — the "All checks have failed / Merging is blocked"
+panel — renders only for a signed-in user, and these captures were taken
+anonymously. The Checks tab capture shows the same failing check against the
+same commit, which is the same fact from the other side.
