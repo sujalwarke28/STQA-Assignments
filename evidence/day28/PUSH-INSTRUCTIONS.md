@@ -145,6 +145,15 @@ account menu, email address or private repository name appears in any of them.
 The repository name and the GitHub username are public information and are left
 visible.
 
+## Why the Actions tab now shows more than two runs
+
+The two runs described above are **#1** (`main` @ `91ca3de0`) and **#2**
+(`ci-demo-red` @ `24cf4b9c`), and they are identified by run number and commit
+SHA everywhere in this submission. Runs numbered higher than #2 are later pushes
+of this evidence itself to `main`; each is green and none changes any test. The
+captures below are a point-in-time snapshot taken just after run #2 finished,
+which is why they show exactly two runs.
+
 ## What was captured
 
 | File | What it shows |
