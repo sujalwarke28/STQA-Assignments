@@ -1,0 +1,9 @@
+# What this file records
+
+These two stamps bound the execution of exploratory_probes.py ONLY.
+They are not a record of a 20-minute exploratory session. See the
+"Session timing - read this carefully" section of session-notes.md.
+
+PROBE RUN START: 2026-12-16 00:06:21 IST
+PROBE RUN END:   2026-12-16 00:07:52 IST
+ELAPSED:         1 min 31 s

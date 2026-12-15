@@ -1,0 +1,6 @@
+### Process check AFTER the failing run (proves the finally block closed the browser)
+### Command: pgrep -fl 'chromedriver|Google Chrome for Testing'
+### Date: 2026-12-15 23:47:53 IST
+
+(no chromedriver processes)
+(no Chrome-for-Testing processes)

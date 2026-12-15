@@ -1,0 +1,19 @@
+### LOCAL REPRODUCTION of the Day 28 green run (branch main)
+### Same two workflow steps, unmodified code.
+### Date: 2026-12-16 00:12:57 IST
+
+===== STEP 1: mvn -B clean test -Dgroups=api =====
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.532 s -- in TestSuite
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+===== STEP 2: mvn -B test -Dgroups=smoke -Dheadless=true =====
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.082 s -- in TestSuite
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+===== Artifact paths the workflow would upload =====
+-- target/surefire-reports/ (uploaded on BOTH runs, if: always()):
+   TEST-TestSuite.xml
+   testng-results.xml
+-- target/screenshots/ (uploaded ONLY on failure, if: failure()):

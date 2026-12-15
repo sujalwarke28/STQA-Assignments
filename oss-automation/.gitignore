@@ -1,0 +1,14 @@
+target/
+*.jtl
+reports/
+results/
+.idea/
+*.iml
+.vscode/
+node_modules/
+cypress/screenshots/
+cypress/videos/
+
+# JMeter run output
+jmeter.log
+jmeter/local-target/.DS_Store

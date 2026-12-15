@@ -1,0 +1,60 @@
+### Command: npx --yes newman run postman/STQA-Day19-Product-API.postman_collection.json \
+###            -e postman/jsonplaceholder-practice.postman_environment.json
+### Environment api_token value before the run: "" (empty - verified)
+### Date: 2026-12-16 00:01:32 IST
+
+(node:23962) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+STQA Day 19 - Product API Practice
+
+→ R1 - Get all posts
+  GET https://jsonplaceholder.typicode.com/posts [200 OK, 28.5kB, 317ms]
+  ✓  Status code is 200
+  ✓  Content-Type is application/json
+  ✓  Response is a non-empty array
+  ✓  Each item carries the documented fields
+  ✓  Response time is under 2000 ms
+
+→ R2 - Get a single post
+  GET https://jsonplaceholder.typicode.com/posts/1 [200 OK, 1.26kB, 73ms]
+  ✓  Status code is 200
+  ✓  Returned id matches the id requested
+  ✓  title is a non-empty string
+  ✓  userId is a positive integer
+
+→ R3 - Create a post
+  POST https://jsonplaceholder.typicode.com/posts [201 Created, 1.17kB, 799ms]
+  ✓  Status code is 201 Created
+  ✓  Response echoes the submitted title
+  ✓  Response contains a generated id
+
+→ R4 - Negative: non-existent post
+  GET https://jsonplaceholder.typicode.com/posts/99999 [404 Not Found, 942B, 157ms]
+  ✓  Status code is 404 for a non-existent resource
+  ✓  Error response does not leak internal detail
+
+→ R5 - Boundary: upper id limit
+  GET https://jsonplaceholder.typicode.com/posts/100 [200 OK, 1.21kB, 71ms]
+  ✓  Upper boundary id 100 is valid and returns 200
+
+┌─────────────────────────┬────────────────────┬────────────────────┐
+│                         │           executed │             failed │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              iterations │                  1 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│                requests │                  5 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│            test-scripts │                  5 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│      prerequest-scripts │                  0 │                  0 │
+├─────────────────────────┼────────────────────┼────────────────────┤
+│              assertions │                 15 │                  0 │
+├─────────────────────────┴────────────────────┴────────────────────┤
+│ total run duration: 1520ms                                        │
+├───────────────────────────────────────────────────────────────────┤
+│ total data received: 28.18kB (approx)                             │
+├───────────────────────────────────────────────────────────────────┤
+│ average response time: 283ms [min: 71ms, max: 799ms, s.d.: 272ms] │
+└───────────────────────────────────────────────────────────────────┘

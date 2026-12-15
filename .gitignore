@@ -1,0 +1,8 @@
+# macOS
+.DS_Store
+
+# Build output (the project's own .gitignore covers the rest)
+oss-automation/target/
+oss-automation/jmeter.log
+oss-automation/jmeter/results/
+oss-automation/jmeter/reports/

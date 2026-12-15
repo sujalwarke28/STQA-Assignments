@@ -1,0 +1,175 @@
+[
+  {
+    "classification": "Defect",
+    "id": "OBS-1",
+    "title": "Apply and Proceed to payment are inert",
+    "detail": "The document contains no script elements and neither button carries an onclick handler or sits inside a form, so no control on the page does anything when activated.",
+    "evidence": {
+      "document.scripts.length": 0,
+      "buttons": [
+        {
+          "id": "apply",
+          "inForm": false,
+          "onclick": null,
+          "text": "Apply",
+          "type": "button"
+        },
+        {
+          "id": null,
+          "inForm": false,
+          "onclick": null,
+          "text": "Proceed to payment",
+          "type": "button"
+        }
+      ]
+    },
+    "observed_at": "2026-12-16T00:06:23"
+  },
+  {
+    "classification": "Defect",
+    "id": "OBS-2",
+    "title": "Applied-coupon message is static text, not state",
+    "detail": "Replacing the coupon code with an invalid one and pressing Apply leaves the confirmation reading 'Coupon SAVE10 applied' and leaves every total unchanged. The message asserts a fact about the order that the page is not actually tracking - exactly the class of display/state disagreement EXP-OSS-007 was written to hunt for.",
+    "evidence": {
+      "input_value_after": "TOTALLY-INVALID-CODE",
+      "message_before": "Coupon SAVE10 applied",
+      "message_after": "Coupon SAVE10 applied",
+      "totals_after": [
+        "Subtotal (1 item) = Rs 1,000.00",
+        "Discount = \u2212 Rs 100.00",
+        "Delivery charges = Rs 50.00",
+        "Order total = Rs 950.00"
+      ]
+    },
+    "observed_at": "2026-12-16T00:06:24"
+  },
+  {
+    "classification": "Defect",
+    "id": "OBS-3",
+    "title": "No way to remove an applied coupon",
+    "detail": "The page offers no remove, clear or undo control for the applied coupon, and the coupon field is pre-populated. A customer who applied the wrong code has no route back without abandoning the order.",
+    "evidence": {
+      "has_remove_control": false,
+      "mentions_remove": false
+    },
+    "observed_at": "2026-12-16T00:06:24"
+  },
+  {
+    "classification": "Note",
+    "id": "OBS-4",
+    "title": "Displayed totals are arithmetically consistent",
+    "detail": "subtotal 1000 - discount 100 + delivery 50 = 950, and the page shows 950. The arithmetic on the static page is correct; the charter's overpayment question cannot be answered here because no refund path exists.",
+    "evidence": {
+      "lines": [
+        {
+          "label": "Subtotal (1 item)",
+          "num": 1000,
+          "raw": "Rs 1,000.00"
+        },
+        {
+          "label": "Discount",
+          "num": 100,
+          "raw": "\u2212 Rs 100.00"
+        },
+        {
+          "label": "Delivery charges",
+          "num": 50,
+          "raw": "Rs 50.00"
+        },
+        {
+          "label": "Order total",
+          "num": 950,
+          "raw": "Rs 950.00"
+        }
+      ],
+      "computed_total": 950,
+      "displayed_total": 950,
+      "agrees": true
+    },
+    "observed_at": "2026-12-16T00:06:24"
+  },
+  {
+    "classification": "Question",
+    "id": "OBS-5",
+    "title": "Enter in the coupon field does nothing",
+    "detail": "The coupon input is not inside a form, so pressing Enter submits nothing and gives no feedback. Whether that is acceptable depends on the interaction spec, which Day 23's material does not fix - raised as a question for the BA rather than filed as a defect.",
+    "evidence": {
+      "focusable_order": [
+        {
+          "id": "coupon",
+          "tabindex": null,
+          "tag": "input",
+          "text": "SAVE10"
+        },
+        {
+          "id": "apply",
+          "tabindex": null,
+          "tag": "button",
+          "text": "Apply"
+        },
+        {
+          "id": null,
+          "tabindex": null,
+          "tag": "button",
+          "text": "Proceed to payment"
+        }
+      ],
+      "page_text_unchanged_after_enter": true
+    },
+    "observed_at": "2026-12-16T00:06:24"
+  },
+  {
+    "classification": "Note",
+    "id": "OBS-6",
+    "title": "Currency rendered as 'Rs' with a Unicode minus",
+    "detail": "Amounts use the ASCII token 'Rs' rather than the rupee sign, and the discount uses U+2212 MINUS SIGN rather than a hyphen. Neither is wrong, but both are worth pinning in a spec: U+2212 is read differently by some screen readers and 'Rs' is not a currency code.",
+    "evidence": {
+      "currency_tokens": [
+        "Rs"
+      ],
+      "html_lang": "en",
+      "uses_ascii_hyphen": false,
+      "uses_unicode_minus": true,
+      "values": [
+        "Rs 1,000.00",
+        "\u2212 Rs 100.00",
+        "Rs 50.00",
+        "Rs 950.00"
+      ]
+    },
+    "observed_at": "2026-12-16T00:06:24"
+  },
+  {
+    "classification": "Note",
+    "id": "OBS-7",
+    "title": "Control heights confirm DEF-OSS-0142 at desktop width",
+    "detail": "Every interactive control measures below the 44 px minimum at 1280 px too, so the Day 24 finding is not limited to narrow viewports.",
+    "evidence": {
+      "controls": [
+        {
+          "h": 36,
+          "id": "coupon",
+          "tag": "input",
+          "text": "SAVE10",
+          "w": 547
+        },
+        {
+          "h": 36,
+          "id": "apply",
+          "tag": "button",
+          "text": "Apply",
+          "w": 67
+        },
+        {
+          "h": 43,
+          "id": null,
+          "tag": "button",
+          "text": "Proceed to payment",
+          "w": 622
+        }
+      ],
+      "min_height": 36
+    },
+    "observed_at": "2026-12-16T00:06:24"
+  }
+]

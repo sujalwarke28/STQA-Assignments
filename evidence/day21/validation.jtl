@@ -1,0 +1,2 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1797359565578,16,GET /api/products,200,OK,Product Browse 1-1,text,true,,677,133,1,1,http://127.0.0.1:8099/api/products,12,0,9

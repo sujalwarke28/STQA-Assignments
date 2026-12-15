@@ -1,0 +1,59 @@
+Day 27 - comparison of two consecutive `mvn clean test` runs
+No code or configuration changed between them.
+
+Observation                                   Run 1        Run 2  Verdict
+--------------------------------------------------------------------------------------
+Tests run                                        13           13  same
+Failures                                          0            0  same
+Errors                                            0            0  same
+Skipped                                           0            0  same
+Total suite duration (s)                      35.44        34.79  same
+Longest individual test                LoginDataDrivenTest.loginScenarioProducesExpectedMessage[wronguser, SuperSecretPassword!, Your username is invalid!](3) PostsGetTest.getAllPostsReturnsOneHundredItems  DIFFERS
+  its duration (s)                             1.17         1.00
+
+Suite duration delta: 0.64 s (1.8% of the longer run)
+
+Per-test durations (seconds)
+Test                                                          Run 1    Run 2    Delta
+--------------------------------------------------------------------------------------
+CatalogNavigationTest.catalogPageShowsDocumentedHeadingAndTitle     0.03     0.03    +0.00
+CatalogNavigationTest.openingAnItemNavigatesToItsDetailPage     0.35     0.41    +0.06
+LoginDataDrivenTest.loginScenarioProducesExpectedMessage[, , Your username is invalid!](4)     0.58     0.64    +0.06
+LoginDataDrivenTest.loginScenarioProducesExpectedMessage[tomsmith, SuperSecretPassword!, You logged into a secure area](1)     0.62     0.67    +0.05
+LoginDataDrivenTest.loginScenarioProducesExpectedMessage[tomsmith, WrongPassword, Your password is invalid!](2)     0.64     0.65    +0.02
+LoginDataDrivenTest.loginScenarioProducesExpectedMessage[wronguser, SuperSecretPassword!, Your username is invalid!](3)     1.17     0.62    -0.55
+LoginTest.validCredentialsShowSuccessMessage                   0.72     0.61    -0.11
+PostsCreateTest.createPostReturnsCreatedWithEchoedFields       0.71     0.66    -0.06
+PostsGetTest.getAllPostsReturnsOneHundredItems                 0.88     1.00    +0.13
+PostsGetTest.getSinglePostReturnsDocumentedContract            0.29     0.58    +0.29
+PostsNegativeTest.idAtTheUpperBoundaryIsValid                  0.30     0.51    +0.21
+PostsNegativeTest.idJustPastTheUpperBoundaryIsNotFound         0.28     0.50    +0.22
+PostsNegativeTest.nonExistentPostReturnsNotFoundWithoutLeakingDetail     0.24     0.53    +0.29
+
+Same set of tests executed in both runs: True
+Orphaned browser processes after each run: none (see post-run-N-checks.txt)
+Screenshots produced on either run: none (see post-run-N-checks.txt)
+
+INTERPRETATION
+--------------
+Verdict: the suite is STABLE across these two runs. Failures, errors, skips and
+the set of tests executed are identical, total duration differs by 0.64 s (1.8%),
+no browser process survived either run, and no screenshot was produced on either
+green run.
+
+The one row marked DIFFERS needs reading carefully rather than treating as a
+finding. Day 27's comparison table asks whether the *longest individual test* is
+the same both times. It is not: run 1's longest was a data-driven login row at
+1.17 s, run 2's was the 100-record API fetch at 1.00 s. That is not evidence of
+flakiness. Every test in this suite completes in well under 1.2 s, so the gap
+between first and second place is a few hundred milliseconds, and at that
+granularity the ordering is decided by ordinary network jitter against two shared
+remote hosts (the-internet.herokuapp.com and jsonplaceholder.typicode.com). The
+check is designed for suites where one test is reliably the slow one; here no test
+is, so the row reports noise.
+
+The signal to act on would be a *failure* difference, or a duration swing large
+enough to suggest a wait being satisfied late. Neither is present. Cause 6 on the
+Day 27 flakiness checklist - "network or target-site variability" - is the
+explanation for the sub-second movement seen above, and it is external to the
+system under test.

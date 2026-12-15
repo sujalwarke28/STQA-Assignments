@@ -1,0 +1,26 @@
+### Environment version record - captured on the run machine
+### Date: 2026-12-15 23:48:08 IST
+
+$ java -version
+java version "17.0.12" 2024-07-16 LTS
+Java(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)
+Java HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)
+
+$ mvn -version
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /opt/homebrew/Cellar/maven/3.10.2/libexec
+Java version: 27.0.1.1, vendor: Homebrew, runtime: /opt/homebrew/Cellar/openjdk/27.0.1.1/libexec/openjdk.jdk/Contents/Home
+Default locale: en_US, platform encoding: UTF-8, time zone: Asia/Kolkata
+
+$ /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --version
+Google Chrome 158.0.8127.108 
+
+$ ~/.cache/selenium/chromedriver/mac-arm64/158.0.8127.107/chromedriver --version
+ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963})
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B5101f
+
+Selenium Manager binary version in cache: 0.4.27 0.4.33 

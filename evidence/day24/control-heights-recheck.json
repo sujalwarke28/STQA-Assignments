@@ -1,0 +1,95 @@
+[
+  {
+    "breakpoint": "narrow",
+    "width": 320,
+    "controls": [
+      {
+        "h": 36,
+        "id": "coupon",
+        "label": "SAVE10",
+        "tag": "input",
+        "w": 187
+      },
+      {
+        "h": 36,
+        "id": "apply",
+        "label": "Apply",
+        "tag": "button",
+        "w": 67
+      },
+      {
+        "h": 43,
+        "id": null,
+        "label": "Proceed to payment",
+        "tag": "button",
+        "w": 262
+      }
+    ],
+    "min_height": 36,
+    "max_height": 43,
+    "all_below_44": true,
+    "all_exactly_36": false
+  },
+  {
+    "breakpoint": "medium",
+    "width": 768,
+    "controls": [
+      {
+        "h": 36,
+        "id": "coupon",
+        "label": "SAVE10",
+        "tag": "input",
+        "w": 547
+      },
+      {
+        "h": 36,
+        "id": "apply",
+        "label": "Apply",
+        "tag": "button",
+        "w": 67
+      },
+      {
+        "h": 43,
+        "id": null,
+        "label": "Proceed to payment",
+        "tag": "button",
+        "w": 622
+      }
+    ],
+    "min_height": 36,
+    "max_height": 43,
+    "all_below_44": true,
+    "all_exactly_36": false
+  },
+  {
+    "breakpoint": "wide",
+    "width": 1280,
+    "controls": [
+      {
+        "h": 36,
+        "id": "coupon",
+        "label": "SAVE10",
+        "tag": "input",
+        "w": 547
+      },
+      {
+        "h": 36,
+        "id": "apply",
+        "label": "Apply",
+        "tag": "button",
+        "w": 67
+      },
+      {
+        "h": 43,
+        "id": null,
+        "label": "Proceed to payment",
+        "tag": "button",
+        "w": 622
+      }
+    ],
+    "min_height": 36,
+    "max_height": 43,
+    "all_below_44": true,
+    "all_exactly_36": false
+  }
+]

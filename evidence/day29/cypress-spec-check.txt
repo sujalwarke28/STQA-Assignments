@@ -1,0 +1,60 @@
+### Day 29 - Cypress specs: what was and was not run
+### Date: 2026-12-16 00:11:00 IST
+
+1. SYNTAX CHECK - both specs and the config parse under Node v24.4.1
+
+   cypress/cypress.config.js                  parses OK
+   cypress/e2e/signin.cy.js                   parses OK
+   cypress/e2e/signin-negative.cy.js          parses OK
+
+2. SELECTOR CONTRACT THE SPECS DEPEND ON
+
+   data-cy="account-menu"
+   data-cy="flash-error"
+   data-cy="flash-success"
+   data-cy="password"
+   data-cy="submit-login"
+   data-cy="username"
+
+3. DOES THE AVAILABLE PRACTICE TARGET IMPLEMENT THAT CONTRACT?
+
+   Fetching https://the-internet.herokuapp.com/login and counting data-cy attributes:
+   data-cy attributes found: 0
+   id=username present:      1
+
+   Fetching the local demo target (demo-target/order-summary.html):
+   data-cy attributes found: 0
+
+CONCLUSION - WHY THESE SPECS WERE NOT EXECUTED
+----------------------------------------------
+The two specs were NOT run, and this is a deliberate decision rather than a
+missing step.
+
+Both specs address elements through a dedicated test-attribute contract -
+data-cy="username", data-cy="password", data-cy="submit-login",
+data-cy="flash-success", data-cy="flash-error", data-cy="account-menu" - and
+point at baseUrl http://localhost:8080. Section 3 above shows that neither target
+available on this machine implements a single one of those attributes: the
+practice site exposes id="username" instead, and the local demo page has no
+test attributes at all. There is no deployed OSS build to run them against.
+
+Two ways to force a green run were considered and both rejected:
+
+  * Rewrite the selectors to match the practice site. That would destroy the
+    point of the exercise. Day 29 Task 1 chooses data-cy attributes precisely
+    because they are the most stable locator available, and the written
+    justification for that choice is part of the homework.
+
+  * Build a local fixture page that implements the data-cy contract. The specs
+    would then pass, but only against a page written to satisfy them - a
+    circular result that proves the fixture matches the spec and says nothing
+    about the OSS application. Presenting that as evidence of a working sign-in
+    flow would be misleading.
+
+What IS evidenced here: both specs and the config are syntactically valid under
+Node v24.4.1, and the selector contract they assume is stated explicitly and
+shown to be unmet by the available targets.
+
+This is consistent with the Day 29 homework, which asks for Cypress test
+OUTLINES rather than a running project. The specs are complete, reviewable
+outlines awaiting an OSS build that implements the data-cy contract.

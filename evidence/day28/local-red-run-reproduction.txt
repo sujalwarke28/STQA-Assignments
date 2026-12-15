@@ -1,0 +1,26 @@
+### LOCAL REPRODUCTION of the Day 28 red run (branch ci-demo-red)
+### Simulates the two test steps of .github/workflows/test.yml in order:
+###   1. mvn -B test -Dgroups=api
+###   2. mvn -B test -Dgroups=smoke -Dheadless=true
+### Date: 2026-12-16 00:12:31 IST
+
+===== STEP 1: mvn -B clean test -Dgroups=api =====
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.118 s -- in TestSuite
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+===== STEP 2: mvn -B test -Dgroups=smoke -Dheadless=true =====
+Screenshot saved: /Users/sujalwarke/Downloads/STQA Complete Submission - Sujal Pradeep Warke/oss-automation/target/screenshots/validCredentialsShowSuccessMessage-20261216-001242.png
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 10.18 s <<< FAILURE! -- in TestSuite
+java.lang.AssertionError: 
+[ERROR]   LoginTest.validCredentialsShowSuccessMessage:16 Expected the success message after valid login, but found: You logged into a secure area!
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+
+===== Artifact paths the workflow would upload =====
+-- target/surefire-reports/ (uploaded on BOTH runs, if: always()):
+   TEST-TestSuite.xml
+   testng-failed.xml
+   testng-results.xml
+-- target/screenshots/ (uploaded ONLY on failure, if: failure()):
+   validCredentialsShowSuccessMessage-20261216-001242.png

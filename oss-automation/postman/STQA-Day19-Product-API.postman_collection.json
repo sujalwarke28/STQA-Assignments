@@ -1,0 +1,138 @@
+{
+  "info": {
+    "name": "STQA Day 19 - Product API Practice",
+    "description": "Sujal Pradeep Warke | Roll No. 150096724912 | Cohort MZ",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "R1 - Get all posts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/posts", "host": ["{{base_url}}"], "path": ["posts"] }
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test(\"Status code is 200\", function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "pm.test(\"Content-Type is application/json\", function () {",
+          "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\");",
+          "});",
+          "pm.test(\"Response is a non-empty array\", function () {",
+          "    const body = pm.response.json();",
+          "    pm.expect(body).to.be.an(\"array\");",
+          "    pm.expect(body.length).to.be.above(0);",
+          "});",
+          "pm.test(\"Each item carries the documented fields\", function () {",
+          "    const first = pm.response.json()[0];",
+          "    pm.expect(first).to.have.property(\"userId\");",
+          "    pm.expect(first).to.have.property(\"id\");",
+          "    pm.expect(first).to.have.property(\"title\");",
+          "    pm.expect(first).to.have.property(\"body\");",
+          "});",
+          "pm.test(\"Response time is under 2000 ms\", function () {",
+          "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+          "});"
+        ]}
+      }]
+    },
+    {
+      "name": "R2 - Get a single post",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/posts/{{valid_post_id}}", "host": ["{{base_url}}"], "path": ["posts", "{{valid_post_id}}"] }
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test(\"Status code is 200\", function () {",
+          "    pm.response.to.have.status(200);",
+          "});",
+          "pm.test(\"Returned id matches the id requested\", function () {",
+          "    pm.expect(pm.response.json().id).to.eql(Number(pm.environment.get(\"valid_post_id\")));",
+          "});",
+          "pm.test(\"title is a non-empty string\", function () {",
+          "    const body = pm.response.json();",
+          "    pm.expect(body.title).to.be.a(\"string\");",
+          "    pm.expect(body.title.trim()).to.not.eql(\"\");",
+          "});",
+          "pm.test(\"userId is a positive integer\", function () {",
+          "    const body = pm.response.json();",
+          "    pm.expect(body.userId).to.be.a(\"number\");",
+          "    pm.expect(body.userId).to.be.above(0);",
+          "});"
+        ]}
+      }]
+    },
+    {
+      "name": "R3 - Create a post",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"STQA Day 19 practice post\",\n  \"body\": \"Created during API testing coursework.\",\n  \"userId\": 1\n}" },
+        "url": { "raw": "{{base_url}}/posts", "host": ["{{base_url}}"], "path": ["posts"] }
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test(\"Status code is 201 Created\", function () {",
+          "    pm.response.to.have.status(201);",
+          "});",
+          "pm.test(\"Response echoes the submitted title\", function () {",
+          "    pm.expect(pm.response.json().title).to.eql(\"STQA Day 19 practice post\");",
+          "});",
+          "pm.test(\"Response contains a generated id\", function () {",
+          "    const body = pm.response.json();",
+          "    pm.expect(body).to.have.property(\"id\");",
+          "    pm.expect(body.id).to.be.a(\"number\");",
+          "    pm.environment.set(\"created_post_id\", body.id);",
+          "});"
+        ]}
+      }]
+    },
+    {
+      "name": "R4 - Negative: non-existent post",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/posts/{{invalid_post_id}}", "host": ["{{base_url}}"], "path": ["posts", "{{invalid_post_id}}"] }
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test(\"Status code is 404 for a non-existent resource\", function () {",
+          "    pm.response.to.have.status(404);",
+          "});",
+          "pm.test(\"Error response does not leak internal detail\", function () {",
+          "    const text = pm.response.text().toLowerCase();",
+          "    pm.expect(text).to.not.include(\"exception\");",
+          "    pm.expect(text).to.not.include(\"stack\");",
+          "    pm.expect(text).to.not.include(\"sql\");",
+          "    pm.expect(text).to.not.include(\"at com.\");",
+          "});"
+        ]}
+      }]
+    },
+    {
+      "name": "R5 - Boundary: upper id limit",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/posts/100", "host": ["{{base_url}}"], "path": ["posts", "100"] }
+      },
+      "event": [{
+        "listen": "test",
+        "script": { "type": "text/javascript", "exec": [
+          "pm.test(\"Upper boundary id 100 is valid and returns 200\", function () {",
+          "    pm.response.to.have.status(200);",
+          "    pm.expect(pm.response.json().id).to.eql(100);",
+          "});"
+        ]}
+      }]
+    }
+  ]
+}

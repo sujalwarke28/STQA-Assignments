@@ -1,0 +1,7 @@
+{"products":[
+ {"id":"OSS-1001","name":"Wireless Mouse","price":799.00,"currency":"INR","inStock":true},
+ {"id":"OSS-1002","name":"Mechanical Keyboard","price":4299.00,"currency":"INR","inStock":true},
+ {"id":"OSS-1003","name":"27-inch Monitor","price":18999.00,"currency":"INR","inStock":false},
+ {"id":"OSS-1004","name":"USB-C Hub","price":2499.00,"currency":"INR","inStock":true},
+ {"id":"OSS-1005","name":"Laptop Stand","price":1299.00,"currency":"INR","inStock":true}
+]}

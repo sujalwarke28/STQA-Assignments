@@ -1,0 +1,18 @@
+### Step 3 - MEASURED WORKLOAD run.
+### Command: jmeter -n -t jmeter/oss-checkout-performance.jmx -Jhost=127.0.0.1 -Jport=8099 \
+###            -Jthreads=50 -Jrampup=50 -Jloops=20 -l results/workload.jtl -e -o reports/workload-html
+### 50 users ramped over 50 s, 20 loops = 1000 requests.
+### Target: LOCAL static server on 127.0.0.1:8099.
+### Date: 2026-12-16 00:03:10 IST
+
+Creating summariser <summary>
+Created the tree successfully using jmeter/oss-checkout-performance.jmx
+Starting standalone test @ 2026 Dec 16 00:03:11 IST (1797359591509)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    271 in 00:00:19 =   14.6/s Avg:     1 Min:     0 Max:    14 Err:     0 (0.00%) Active: 10 Started: 19 Finished: 9
+summary +    600 in 00:00:30 =   20.0/s Avg:     1 Min:     0 Max:     6 Err:     0 (0.00%) Active: 10 Started: 49 Finished: 39
+summary =    871 in 00:00:49 =   18.0/s Avg:     1 Min:     0 Max:    14 Err:     0 (0.00%)
+summary +    129 in 00:00:11 =   12.1/s Avg:     1 Min:     0 Max:     3 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+summary =   1000 in 00:00:59 =   16.9/s Avg:     1 Min:     0 Max:    14 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 16 00:04:10 IST (1797359650724)
+... end of run

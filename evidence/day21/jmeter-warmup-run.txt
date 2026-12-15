@@ -1,0 +1,13 @@
+### Step 2 - WARM-UP run. Results deliberately discarded.
+### Command: jmeter -n -t ... -Jthreads=5 -Jrampup=5 -Jloops=5 -l results/warmup.jtl
+### Date: 2026-12-16 00:02:55 IST
+
+Creating summariser <summary>
+Created the tree successfully using jmeter/oss-checkout-performance.jmx
+Starting standalone test @ 2026 Dec 16 00:02:56 IST (1797359576529)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +     12 in 00:00:04 =    3.4/s Avg:     3 Min:     2 Max:    13 Err:     0 (0.00%) Active: 3 Started: 4 Finished: 1
+summary +     13 in 00:00:03 =    4.3/s Avg:     2 Min:     1 Max:     3 Err:     0 (0.00%) Active: 0 Started: 5 Finished: 5
+summary =     25 in 00:00:07 =    3.8/s Avg:     2 Min:     1 Max:    13 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 16 00:03:03 IST (1797359583153)
+... end of run

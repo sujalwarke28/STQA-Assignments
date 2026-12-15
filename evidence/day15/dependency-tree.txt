@@ -1,0 +1,11 @@
+### mvn dependency:tree (compile+test scope)
+[INFO] com.sujalwarke.stqa:oss-automation:jar:1.0-SNAPSHOT
+[INFO] +- org.seleniumhq.selenium:selenium-java:jar:4.27.0:compile
+[INFO] +- org.testng:testng:jar:7.10.2:compile
+[INFO] +- io.rest-assured:rest-assured:jar:5.5.0:test
+[INFO] |  +- io.rest-assured:json-path:jar:5.5.0:test
+[INFO] |  |  \- io.rest-assured:rest-assured-common:jar:5.5.0:test
+[INFO] |  \- io.rest-assured:xml-path:jar:5.5.0:test
+[INFO] \- io.rest-assured:json-schema-validator:jar:5.5.0:test
+[INFO]    +- com.github.java-json-tools:json-schema-validator:jar:2.2.14:test
+[INFO]    |  +- com.github.java-json-tools:json-schema-core:jar:1.2.14:test

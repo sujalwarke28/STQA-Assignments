@@ -1,0 +1,101 @@
+[
+  {
+    "breakpoint": "narrow",
+    "width": 320,
+    "clipped": [
+      {
+        "text": "Subtotal (1 item)",
+        "shown": 107,
+        "needed": 107,
+        "clipped": false
+      },
+      {
+        "text": "Discount",
+        "shown": 58,
+        "needed": 58,
+        "clipped": false
+      },
+      {
+        "text": "Delivery charges",
+        "shown": 111,
+        "needed": 111,
+        "clipped": false
+      },
+      {
+        "text": "Order total",
+        "shown": 73,
+        "needed": 73,
+        "clipped": false
+      }
+    ],
+    "horizontal_scroll": false,
+    "min_control_height": 36,
+    "screenshot": "day24-narrow-320px.png"
+  },
+  {
+    "breakpoint": "medium",
+    "width": 768,
+    "clipped": [
+      {
+        "text": "Subtotal (1 item)",
+        "shown": 107,
+        "needed": 107,
+        "clipped": false
+      },
+      {
+        "text": "Discount",
+        "shown": 58,
+        "needed": 58,
+        "clipped": false
+      },
+      {
+        "text": "Delivery charges",
+        "shown": 111,
+        "needed": 111,
+        "clipped": false
+      },
+      {
+        "text": "Order total",
+        "shown": 73,
+        "needed": 73,
+        "clipped": false
+      }
+    ],
+    "horizontal_scroll": false,
+    "min_control_height": 36,
+    "screenshot": "day24-medium-768px.png"
+  },
+  {
+    "breakpoint": "wide",
+    "width": 1280,
+    "clipped": [
+      {
+        "text": "Subtotal (1 item)",
+        "shown": 107,
+        "needed": 107,
+        "clipped": false
+      },
+      {
+        "text": "Discount",
+        "shown": 58,
+        "needed": 58,
+        "clipped": false
+      },
+      {
+        "text": "Delivery charges",
+        "shown": 111,
+        "needed": 111,
+        "clipped": false
+      },
+      {
+        "text": "Order total",
+        "shown": 73,
+        "needed": 73,
+        "clipped": false
+      }
+    ],
+    "horizontal_scroll": false,
+    "min_control_height": 36,
+    "screenshot": "day24-wide-1280px.png"
+  }
+]

@@ -1,0 +1,62 @@
+pipeline {
+    agent any
+
+    tools {
+        jdk   'jdk-17'
+        maven 'maven-3.9'
+    }
+
+    options {
+        timeout(time: 30, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        BASE_URL = credentials('oss-base-url')
+    }
+
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+
+        stage('Compile') {
+            steps { sh 'mvn -B clean compile' }
+        }
+
+        stage('API tests') {
+            steps { sh 'mvn -B test -Dgroups=api' }
+        }
+
+        stage('UI smoke tests') {
+            steps {
+                withCredentials([usernamePassword(
+                        credentialsId: 'oss-test-account',
+                        usernameVariable: 'TEST_USER',
+                        passwordVariable: 'TEST_PASS')]) {
+                    // SINGLE quotes: Groovy must not interpolate the password
+                    // into the command line, where it would reach the build log.
+                    sh '''
+                      mvn -B test -Dgroups=smoke -Dheadless=true \
+                          -Dtest.username=$TEST_USER \
+                          -Dtest.password=$TEST_PASS
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true,
+                  testResults: 'target/surefire-reports/*.xml'
+            archiveArtifacts artifacts: 'target/surefire-reports/**',
+                             allowEmptyArchive: true
+        }
+        failure {
+            archiveArtifacts artifacts: 'target/screenshots/**',
+                             allowEmptyArchive: true
+        }
+    }
+}
