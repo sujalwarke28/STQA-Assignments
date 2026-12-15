@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+  <meta charset='utf-8'>
+  <title>TestNG reports</title>
+
+    <link type="text/css" href="testng-reports1.css" rel="stylesheet" id="ultra" />
+    <link type="text/css" href="testng-reports.css" rel="stylesheet" id="retro" disabled="false"/>
+    <script type="text/javascript" src="jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="testng-reports.js"></script>
+    <script type="text/javascript" src="https://www.google.com/jsapi"></script>
+    <script type='text/javascript'>
+      google.load('visualization', '1', {packages:['table']});
+      google.setOnLoadCallback(drawTable);
+      var suiteTableInitFunctions = new Array();
+      var suiteTableData = new Array();
+    </script>
+    <!--
+      <script type="text/javascript" src="jquery-ui/js/jquery-ui-1.8.16.custom.min.js"></script>
+     -->
+  </head>
+
+  <body>    <div class="top-banner-root">
+      <span class="top-banner-title-font">Test results</span>
+      <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
+      <br/>
+      <span class="top-banner-font-1">1 suite</span>
+    </div> <!-- top-banner-root -->
+    <div class="navigator-root">
+      <div class="navigator-suite-header">
+        <span>All suites</span>
+        <a href="#" title="Collapse/expand all the suites" class="collapse-all-link">
+          <img src="collapseall.gif" class="collapse-all-icon">
+          </img> <!-- collapse-all-icon -->
+        </a> <!-- collapse-all-link -->
+      </div> <!-- navigator-suite-header -->
+      <div class="suite">
+        <div class="rounded-window">
+          <div class="suite-header light-rounded-window-top">
+            <a href="#" panel-name="suite-OSS_Automation_Suite" class="navigator-link">
+              <span class="suite-name border-passed">OSS Automation Suite</span>
+            </a> <!-- navigator-link -->
+          </div> <!-- suite-header light-rounded-window-top -->
+          <div class="navigator-suite-content">
+            <div class="suite-section-title">
+              <span>Info</span>
+            </div> <!-- suite-section-title -->
+            <div class="suite-section-content">
+              <ul>
+                <li>
+                  <a href="#" panel-name="test-xml-OSS_Automation_Suite" class="navigator-link ">
+                    <span>testng.xml</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="testlist-OSS_Automation_Suite" class="navigator-link ">
+                    <span class="test-stats">2 tests</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="group-OSS_Automation_Suite" class="navigator-link ">
+                    <span>5 groups</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="times-OSS_Automation_Suite" class="navigator-link ">
+                    <span>Times</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="reporter-OSS_Automation_Suite" class="navigator-link ">
+                    <span>Reporter output</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="ignored-methods-OSS_Automation_Suite" class="navigator-link ">
+                    <span>Ignored methods</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+                <li>
+                  <a href="#" panel-name="chronological-OSS_Automation_Suite" class="navigator-link ">
+                    <span>Chronological view</span>
+                  </a> <!-- navigator-link  -->
+                </li>
+              </ul>
+            </div> <!-- suite-section-content -->
+            <div class="result-section">
+              <div class="suite-section-title">
+                <span>Results</span>
+              </div> <!-- suite-section-title -->
+              <div class="suite-section-content">
+                <ul>
+                  <li>
+                    <span class="method-stats">13 methods,   13 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title passed">Passed methods</span>
+                    <span class="show-or-hide-methods passed">
+                      <a href="#" panel-name="suite-OSS_Automation_Suite" class="hide-methods passed suite-OSS_Automation_Suite"> (hide)</a> <!-- hide-methods passed suite-OSS_Automation_Suite -->
+                      <a href="#" panel-name="suite-OSS_Automation_Suite" class="show-methods passed suite-OSS_Automation_Suite"> (show)</a> <!-- show-methods passed suite-OSS_Automation_Suite -->
+                    </span>
+                    <div class="method-list-content passed suite-OSS_Automation_Suite">
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.tests.CatalogNavigationTest" class="method navigator-link" hash-for-method="catalogPageShowsDocumentedHeadingAndTitle">catalogPageShowsDocumentedHeadingAndTitle</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.api.PostsCreateTest" class="method navigator-link" hash-for-method="createPostReturnsCreatedWithEchoedFields">createPostReturnsCreatedWithEchoedFields</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.api.PostsGetTest" class="method navigator-link" hash-for-method="getAllPostsReturnsOneHundredItems">getAllPostsReturnsOneHundredItems</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.api.PostsGetTest" class="method navigator-link" hash-for-method="getSinglePostReturnsDocumentedContract">getSinglePostReturnsDocumentedContract</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.api.PostsNegativeTest" class="method navigator-link" hash-for-method="idAtTheUpperBoundaryIsValid">idAtTheUpperBoundaryIsValid</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.api.PostsNegativeTest" class="method navigator-link" hash-for-method="idJustPastTheUpperBoundaryIsNotFound">idJustPastTheUpperBoundaryIsNotFound</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.tests.LoginDataDrivenTest" class="method navigator-link" hash-for-method="loginScenarioProducesExpectedMessage(tomsmith, SuperSecretPassword!, You logged into a secure area)">loginScenarioProducesExpectedMessage(tomsmith, SuperSecretPassword!, You logged into a secure area)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.tests.LoginDataDrivenTest" class="method navigator-link" hash-for-method="loginScenarioProducesExpectedMessage(tomsmith, WrongPassword, Your password is invalid!)">loginScenarioProducesExpectedMessage(tomsmith, WrongPassword, Your password is invalid!)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.tests.LoginDataDrivenTest" class="method navigator-link" hash-for-method="loginScenarioProducesExpectedMessage(wronguser, SuperSecretPassword!, Your username is invalid!)">loginScenarioProducesExpectedMessage(wronguser, SuperSecretPassword!, Your username is invalid!)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.tests.LoginDataDrivenTest" class="method navigator-link" hash-for-method="loginScenarioProducesExpectedMessage(, , Your username is invalid!)">loginScenarioProducesExpectedMessage(, , Your username is invalid!)</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.api.PostsNegativeTest" class="method navigator-link" hash-for-method="nonExistentPostReturnsNotFoundWithoutLeakingDetail">nonExistentPostReturnsNotFoundWithoutLeakingDetail</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.tests.CatalogNavigationTest" class="method navigator-link" hash-for-method="openingAnItemNavigatesToItsDetailPage">openingAnItemNavigatesToItsDetailPage</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="passed.png" width="3%"/>
+                        <a href="#" panel-name="suite-OSS_Automation_Suite" title="com.sujalwarke.stqa.tests.LoginTest" class="method navigator-link" hash-for-method="validCredentialsShowSuccessMessage">validCredentialsShowSuccessMessage</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content passed suite-OSS_Automation_Suite -->
+                  </li>
+                </ul>
+              </div> <!-- suite-section-content -->
+            </div> <!-- result-section -->
+          </div> <!-- navigator-suite-content -->
+        </div> <!-- rounded-window -->
+      </div> <!-- suite -->
+    </div> <!-- navigator-root -->
+    <div class="wrapper">
+      <div class="main-panel-root">
+        <div panel-name="suite-OSS_Automation_Suite" class="panel OSS_Automation_Suite">
+          <div class="suite-OSS_Automation_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.sujalwarke.stqa.api.PostsCreateTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="createPostReturnsCreatedWithEchoedFields">
+                  </a> <!-- createPostReturnsCreatedWithEchoedFields -->
+                  <span class="method-name">createPostReturnsCreatedWithEchoedFields</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-OSS_Automation_Suite-class-passed -->
+          <div class="suite-OSS_Automation_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.sujalwarke.stqa.tests.LoginTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="validCredentialsShowSuccessMessage">
+                  </a> <!-- validCredentialsShowSuccessMessage -->
+                  <span class="method-name">validCredentialsShowSuccessMessage</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-OSS_Automation_Suite-class-passed -->
+          <div class="suite-OSS_Automation_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.sujalwarke.stqa.api.PostsGetTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="getAllPostsReturnsOneHundredItems">
+                  </a> <!-- getAllPostsReturnsOneHundredItems -->
+                  <span class="method-name">getAllPostsReturnsOneHundredItems</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="getSinglePostReturnsDocumentedContract">
+                  </a> <!-- getSinglePostReturnsDocumentedContract -->
+                  <span class="method-name">getSinglePostReturnsDocumentedContract</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-OSS_Automation_Suite-class-passed -->
+          <div class="suite-OSS_Automation_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.sujalwarke.stqa.api.PostsNegativeTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="idAtTheUpperBoundaryIsValid">
+                  </a> <!-- idAtTheUpperBoundaryIsValid -->
+                  <span class="method-name">idAtTheUpperBoundaryIsValid</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="idJustPastTheUpperBoundaryIsNotFound">
+                  </a> <!-- idJustPastTheUpperBoundaryIsNotFound -->
+                  <span class="method-name">idJustPastTheUpperBoundaryIsNotFound</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="nonExistentPostReturnsNotFoundWithoutLeakingDetail">
+                  </a> <!-- nonExistentPostReturnsNotFoundWithoutLeakingDetail -->
+                  <span class="method-name">nonExistentPostReturnsNotFoundWithoutLeakingDetail</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-OSS_Automation_Suite-class-passed -->
+          <div class="suite-OSS_Automation_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.sujalwarke.stqa.tests.LoginDataDrivenTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="loginScenarioProducesExpectedMessage(tomsmith, SuperSecretPassword!, You logged into a secure area)">
+                  </a> <!-- loginScenarioProducesExpectedMessage(tomsmith, SuperSecretPassword!, You logged into a secure area) -->
+                  <span class="method-name">loginScenarioProducesExpectedMessage</span>
+                  <span class="parameters">(tomsmith,SuperSecretPassword!,You logged into a secure area)</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="loginScenarioProducesExpectedMessage(tomsmith, WrongPassword, Your password is invalid!)">
+                  </a> <!-- loginScenarioProducesExpectedMessage(tomsmith, WrongPassword, Your password is invalid!) -->
+                  <span class="method-name">loginScenarioProducesExpectedMessage</span>
+                  <span class="parameters">(tomsmith,WrongPassword,Your password is invalid!)</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="loginScenarioProducesExpectedMessage(wronguser, SuperSecretPassword!, Your username is invalid!)">
+                  </a> <!-- loginScenarioProducesExpectedMessage(wronguser, SuperSecretPassword!, Your username is invalid!) -->
+                  <span class="method-name">loginScenarioProducesExpectedMessage</span>
+                  <span class="parameters">(wronguser,SuperSecretPassword!,Your username is invalid!)</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="loginScenarioProducesExpectedMessage(, , Your username is invalid!)">
+                  </a> <!-- loginScenarioProducesExpectedMessage(, , Your username is invalid!) -->
+                  <span class="method-name">loginScenarioProducesExpectedMessage</span>
+                  <span class="parameters">(,,Your username is invalid!)</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-OSS_Automation_Suite-class-passed -->
+          <div class="suite-OSS_Automation_Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">com.sujalwarke.stqa.tests.CatalogNavigationTest</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="catalogPageShowsDocumentedHeadingAndTitle">
+                  </a> <!-- catalogPageShowsDocumentedHeadingAndTitle -->
+                  <span class="method-name">catalogPageShowsDocumentedHeadingAndTitle</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="openingAnItemNavigatesToItsDetailPage">
+                  </a> <!-- openingAnItemNavigatesToItsDetailPage -->
+                  <span class="method-name">openingAnItemNavigatesToItsDetailPage</span>
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-OSS_Automation_Suite-class-passed -->
+        </div> <!-- panel OSS_Automation_Suite -->
+        <div panel-name="test-xml-OSS_Automation_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">/Users/sujalwarke/Downloads/STQA Complete Submission - Sujal Pradeep Warke/oss-automation/testng.xml</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <pre>
+&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
+&lt;suite name=&quot;OSS Automation Suite&quot; guice-stage=&quot;DEVELOPMENT&quot; verbose=&quot;0&quot;&gt;
+  &lt;test thread-count=&quot;5&quot; name=&quot;UI&quot; verbose=&quot;0&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;com.sujalwarke.stqa.tests.LoginTest&quot;/&gt;
+      &lt;class name=&quot;com.sujalwarke.stqa.tests.LoginDataDrivenTest&quot;/&gt;
+      &lt;class name=&quot;com.sujalwarke.stqa.tests.CatalogNavigationTest&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- UI --&gt;
+  &lt;test thread-count=&quot;5&quot; name=&quot;API&quot; verbose=&quot;0&quot;&gt;
+    &lt;classes&gt;
+      &lt;class name=&quot;com.sujalwarke.stqa.api.PostsGetTest&quot;/&gt;
+      &lt;class name=&quot;com.sujalwarke.stqa.api.PostsCreateTest&quot;/&gt;
+      &lt;class name=&quot;com.sujalwarke.stqa.api.PostsNegativeTest&quot;/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt; &lt;!-- API --&gt;
+&lt;/suite&gt; &lt;!-- OSS Automation Suite --&gt;
+            </pre>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="testlist-OSS_Automation_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Tests for OSS Automation Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <ul>
+              <li>
+                <span class="test-name">UI (3 classes)</span>
+              </li>
+              <li>
+                <span class="test-name">API (3 classes)</span>
+              </li>
+            </ul>
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="group-OSS_Automation_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Groups for OSS Automation Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="test-group">
+              <span class="test-group-name">api</span>
+              <br/>
+              <div class="method-in-group">
+                <span class="method-in-group-name">createPostReturnsCreatedWithEchoedFields</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">getAllPostsReturnsOneHundredItems</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">getSinglePostReturnsDocumentedContract</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">idAtTheUpperBoundaryIsValid</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">idJustPastTheUpperBoundaryIsNotFound</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">nonExistentPostReturnsNotFoundWithoutLeakingDetail</span>
+                <br/>
+              </div> <!-- method-in-group -->
+            </div> <!-- test-group -->
+            <div class="test-group">
+              <span class="test-group-name">boundary</span>
+              <br/>
+              <div class="method-in-group">
+                <span class="method-in-group-name">idAtTheUpperBoundaryIsValid</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">idJustPastTheUpperBoundaryIsNotFound</span>
+                <br/>
+              </div> <!-- method-in-group -->
+            </div> <!-- test-group -->
+            <div class="test-group">
+              <span class="test-group-name">negative</span>
+              <br/>
+              <div class="method-in-group">
+                <span class="method-in-group-name">nonExistentPostReturnsNotFoundWithoutLeakingDetail</span>
+                <br/>
+              </div> <!-- method-in-group -->
+            </div> <!-- test-group -->
+            <div class="test-group">
+              <span class="test-group-name">smoke</span>
+              <br/>
+              <div class="method-in-group">
+                <span class="method-in-group-name">catalogPageShowsDocumentedHeadingAndTitle</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">getSinglePostReturnsDocumentedContract</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">validCredentialsShowSuccessMessage</span>
+                <br/>
+              </div> <!-- method-in-group -->
+            </div> <!-- test-group -->
+            <div class="test-group">
+              <span class="test-group-name">ui</span>
+              <br/>
+              <div class="method-in-group">
+                <span class="method-in-group-name">catalogPageShowsDocumentedHeadingAndTitle</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">loginScenarioProducesExpectedMessage</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">openingAnItemNavigatesToItsDetailPage</span>
+                <br/>
+              </div> <!-- method-in-group -->
+              <div class="method-in-group">
+                <span class="method-in-group-name">validCredentialsShowSuccessMessage</span>
+                <br/>
+              </div> <!-- method-in-group -->
+            </div> <!-- test-group -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="times-OSS_Automation_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Times for OSS Automation Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="times-div">
+              <script type="text/javascript">
+suiteTableInitFunctions.push('tableData_OSS_Automation_Suite');
+function tableData_OSS_Automation_Suite() {
+var data = new google.visualization.DataTable();
+data.addColumn('number', 'Number');
+data.addColumn('string', 'Method');
+data.addColumn('string', 'Class');
+data.addColumn('number', 'Time (ms)');
+data.addRows(13);
+data.setCell(0, 0, 0)
+data.setCell(0, 1, 'getAllPostsReturnsOneHundredItems')
+data.setCell(0, 2, 'com.sujalwarke.stqa.api.PostsGetTest')
+data.setCell(0, 3, 1240);
+data.setCell(1, 0, 1)
+data.setCell(1, 1, 'loginScenarioProducesExpectedMessage')
+data.setCell(1, 2, 'com.sujalwarke.stqa.tests.LoginDataDrivenTest')
+data.setCell(1, 3, 1143);
+data.setCell(2, 0, 2)
+data.setCell(2, 1, 'createPostReturnsCreatedWithEchoedFields')
+data.setCell(2, 2, 'com.sujalwarke.stqa.api.PostsCreateTest')
+data.setCell(2, 3, 1032);
+data.setCell(3, 0, 3)
+data.setCell(3, 1, 'loginScenarioProducesExpectedMessage')
+data.setCell(3, 2, 'com.sujalwarke.stqa.tests.LoginDataDrivenTest')
+data.setCell(3, 3, 686);
+data.setCell(4, 0, 4)
+data.setCell(4, 1, 'validCredentialsShowSuccessMessage')
+data.setCell(4, 2, 'com.sujalwarke.stqa.tests.LoginTest')
+data.setCell(4, 3, 684);
+data.setCell(5, 0, 5)
+data.setCell(5, 1, 'loginScenarioProducesExpectedMessage')
+data.setCell(5, 2, 'com.sujalwarke.stqa.tests.LoginDataDrivenTest')
+data.setCell(5, 3, 633);
+data.setCell(6, 0, 6)
+data.setCell(6, 1, 'loginScenarioProducesExpectedMessage')
+data.setCell(6, 2, 'com.sujalwarke.stqa.tests.LoginDataDrivenTest')
+data.setCell(6, 3, 569);
+data.setCell(7, 0, 7)
+data.setCell(7, 1, 'idJustPastTheUpperBoundaryIsNotFound')
+data.setCell(7, 2, 'com.sujalwarke.stqa.api.PostsNegativeTest')
+data.setCell(7, 3, 546);
+data.setCell(8, 0, 8)
+data.setCell(8, 1, 'getSinglePostReturnsDocumentedContract')
+data.setCell(8, 2, 'com.sujalwarke.stqa.api.PostsGetTest')
+data.setCell(8, 3, 544);
+data.setCell(9, 0, 9)
+data.setCell(9, 1, 'idAtTheUpperBoundaryIsValid')
+data.setCell(9, 2, 'com.sujalwarke.stqa.api.PostsNegativeTest')
+data.setCell(9, 3, 506);
+data.setCell(10, 0, 10)
+data.setCell(10, 1, 'nonExistentPostReturnsNotFoundWithoutLeakingDetail')
+data.setCell(10, 2, 'com.sujalwarke.stqa.api.PostsNegativeTest')
+data.setCell(10, 3, 489);
+data.setCell(11, 0, 11)
+data.setCell(11, 1, 'openingAnItemNavigatesToItsDetailPage')
+data.setCell(11, 2, 'com.sujalwarke.stqa.tests.CatalogNavigationTest')
+data.setCell(11, 3, 350);
+data.setCell(12, 0, 12)
+data.setCell(12, 1, 'catalogPageShowsDocumentedHeadingAndTitle')
+data.setCell(12, 2, 'com.sujalwarke.stqa.tests.CatalogNavigationTest')
+data.setCell(12, 3, 35);
+window.suiteTableData['OSS_Automation_Suite']= { tableData: data, tableDiv: 'times-div-OSS_Automation_Suite'}
+return data;
+}
+              </script>
+              <span class="suite-total-time">Total running time: 8 seconds</span>
+              <div id="times-div-OSS_Automation_Suite">
+              </div> <!-- times-div-OSS_Automation_Suite -->
+            </div> <!-- times-div -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="reporter-OSS_Automation_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Reporter output for OSS Automation Suite</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="ignored-methods-OSS_Automation_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">0 ignored methods</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+        <div panel-name="chronological-OSS_Automation_Suite" class="panel">
+          <div class="main-panel-header rounded-window-top">
+            <span class="header-content">Methods in chronological order</span>
+          </div> <!-- main-panel-header rounded-window-top -->
+          <div class="main-panel-content rounded-window-bottom">
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.sujalwarke.stqa.tests.LoginTest</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">0 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">validCredentialsShowSuccessMessage</span>
+                <span class="method-start">6710 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=validCredentialsShowSuccessMessage status=SUCCESS method=LoginTest.validCredentials...)</span>
+                <span class="method-start">7396 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.sujalwarke.stqa.tests.LoginDataDrivenTest</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">7534 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">loginScenarioProducesExpectedMessage(tomsmith, SuperSecretPassword!, You logged into a secure area)</span>
+                <span class="method-start">11646 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=loginScenarioProducesExpectedMessage status=SUCCESS method=LoginDataDrivenTest.logi...)</span>
+                <span class="method-start">12279 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">12376 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">loginScenarioProducesExpectedMessage(tomsmith, WrongPassword, Your password is invalid!)</span>
+                <span class="method-start">16137 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=loginScenarioProducesExpectedMessage status=SUCCESS method=LoginDataDrivenTest.logi...)</span>
+                <span class="method-start">16823 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">16919 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">loginScenarioProducesExpectedMessage(wronguser, SuperSecretPassword!, Your username is invalid!)</span>
+                <span class="method-start">20454 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=loginScenarioProducesExpectedMessage status=SUCCESS method=LoginDataDrivenTest.logi...)</span>
+                <span class="method-start">21598 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">21692 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">loginScenarioProducesExpectedMessage(, , Your username is invalid!)</span>
+                <span class="method-start">25037 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=loginScenarioProducesExpectedMessage status=SUCCESS method=LoginDataDrivenTest.logi...)</span>
+                <span class="method-start">25606 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.sujalwarke.stqa.tests.CatalogNavigationTest</div> <!-- chronological-class-name -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">25699 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="configuration-method before">
+                <span class="method-name">goToCatalogue</span>
+                <span class="method-start">29403 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">catalogPageShowsDocumentedHeadingAndTitle</span>
+                <span class="method-start">29715 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=catalogPageShowsDocumentedHeadingAndTitle status=SUCCESS method=CatalogNavigationTe...)</span>
+                <span class="method-start">29750 ms</span>
+              </div> <!-- configuration-method after -->
+              <div class="configuration-method before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">29839 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="configuration-method before">
+                <span class="method-name">goToCatalogue</span>
+                <span class="method-start">33594 ms</span>
+              </div> <!-- configuration-method before -->
+              <div class="test-method">
+                <span class="method-name">openingAnItemNavigatesToItsDetailPage</span>
+                <span class="method-start">33902 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-method after">
+                <span class="method-name">tearDown([TestResult name=openingAnItemNavigatesToItsDetailPage status=SUCCESS method=CatalogNavigationTest.o...)</span>
+                <span class="method-start">34253 ms</span>
+              </div> <!-- configuration-method after -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.sujalwarke.stqa.api.PostsGetTest</div> <!-- chronological-class-name -->
+              <div class="configuration-class before">
+                <span class="method-name">setUpSpec</span>
+                <span class="method-start">34394 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="test-method">
+                <span class="method-name">getAllPostsReturnsOneHundredItems</span>
+                <span class="method-start">34740 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">getSinglePostReturnsDocumentedContract</span>
+                <span class="method-start">35980 ms</span>
+              </div> <!-- test-method -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.sujalwarke.stqa.api.PostsCreateTest</div> <!-- chronological-class-name -->
+              <div class="test-method">
+                <span class="method-name">createPostReturnsCreatedWithEchoedFields</span>
+                <span class="method-start">36525 ms</span>
+              </div> <!-- test-method -->
+              <div class="configuration-class before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">36525 ms</span>
+              </div> <!-- configuration-class before -->
+            </div> <!-- chronological-class -->
+            <div class="chronological-class">
+              <div class="chronological-class-name">com.sujalwarke.stqa.api.PostsNegativeTest</div> <!-- chronological-class-name -->
+              <div class="configuration-class before">
+                <span class="method-name">setUp</span>
+                <span class="method-start">37557 ms</span>
+              </div> <!-- configuration-class before -->
+              <div class="test-method">
+                <span class="method-name">idAtTheUpperBoundaryIsValid</span>
+                <span class="method-start">37557 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">idJustPastTheUpperBoundaryIsNotFound</span>
+                <span class="method-start">38064 ms</span>
+              </div> <!-- test-method -->
+              <div class="test-method">
+                <span class="method-name">nonExistentPostReturnsNotFoundWithoutLeakingDetail</span>
+                <span class="method-start">38611 ms</span>
+              </div> <!-- test-method -->
+          </div> <!-- main-panel-content rounded-window-bottom -->
+        </div> <!-- panel -->
+      </div> <!-- main-panel-root -->
+    </div> <!-- wrapper -->
+  </body>
+<script type="text/javascript" src="testng-reports2.js"></script>
+</html>
